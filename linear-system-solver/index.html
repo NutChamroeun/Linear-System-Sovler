@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear System Solver — Group 5 · A3 · ITE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" id="brandBtn" aria-label="ទំព័រដើម">
+      <span class="crest-slot crest-slot--nav">
+        <img src="assets/brand/RUPP.jpg" alt="ITE" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'crest-fallback',textContent:'ITE'}))">
+      </span>
+      <span class="brand-text">
+        <span class="b1">Linear System Solver</span>
+        <span class="b2">Group 5 · A3 · ITE</span>
+      </span>
+    </button>
+    <div class="topbar-actions">
+      <button class="theme-toggle btn" id="themeToggle" aria-label="ប្តូរម៉ូដពន្លឺ / ងងឹត" title="Toggle day / night">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     VIEW 1 — COVER
+     ============================================================ -->
+<main class="view" data-view="cover">
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="hero-stage">
+        <span class="reg-tick reg-tl"></span><span class="reg-tick reg-tr"></span>
+        <span class="reg-tick reg-bl"></span><span class="reg-tick reg-br"></span>
+
+        <div class="hero-vectors" aria-hidden="true">
+          <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+            <line class="axis" x1="60" y1="260" x2="740" y2="260"/>
+            <line class="axis" x1="120" y1="20" x2="120" y2="300"/>
+            <path class="vec" d="M120 260 L520 90" marker-end="url(#arrow)"/>
+            <path class="vec2" d="M120 260 L640 190"/>
+            <circle class="vec-dot" cx="520" cy="90" r="4"/>
+            <circle class="vec-dot" cx="640" cy="190" r="4"/>
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+                <path class="vec-arrow" d="M0,0 L0,6 L6,3 z"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-letterhead">
+            <span class="crest-slot crest-slot--hero">
+              <img src="assets/brand/RUPP.jpg" alt="ត្រាសាកលវិទ្យាល័យ" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'crest-fallback',innerHTML:'សាកល<br>វិទ្យាល័យ'}))">
+            </span>
+            <span class="hero-letterhead-divider"></span>
+            <span class="crest-slot crest-slot--hero">
+              <img src="assets/brand/ITE.jpg" alt="និមិត្តសញ្ញា ITE" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'crest-fallback',textContent:'ITE'}))">
+            </span>
+          </div>
+          <span class="hero-tag">Group Project  · Linear Algebra</span>
+          <h1>ដោះស្រាយប្រព័ន្ធសមីការលីនេអ៊ែរ</h1>
+          <p class="hero-sub">
+            បញ្ចូលម៉ាទ្រីស A និងវ៉ិចទ័រ b — ប្រព័ន្ធនឹងកំណត់ដោយស្វ័យប្រវត្តិថាតើមានចម្លើយតែមួយ
+            ចម្លើយច្រើនមិនកំណត់ ឬត្រូវការ Least Square ព្រមទាំងបង្ហាញជំហានគណនាលម្អិត។
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-goto-solver>ចូលទៅកាន់ដំណោះស្រាយ →</button>
+            <button class="btn" data-open-about>អំពីគោលបំណងគម្រោង</button>
+          </div>
+          <div class="hero-meta">
+            <span>Team <b>GROUP 5</b></span>
+            <span>Class <b>A3 · ITE</b></span>
+            <span>Members <b>7</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Developers · 7 Members</span>
+          <h2>សមាជិកក្រុម — GROUP 5</h2>
+          <p>អ្នកអភិវឌ្ឍន៍ទាំង ៧ រូបនៃប្រព័ន្ធដោះស្រាយសមីការលីនេអ៊ែរនេះ។</p>
+        </div>
+      </div>
+      <div class="team-grid" id="teamGrid"><!-- rendered by app.js from the TEAM array --></div>
+    </section>
+
+  </div>
+
+  <footer>ការអនុវត្តនៃសមីការលីនេអ៊ែរ និងវិធីសាស្ត្រ Least Square · © 2026 Group 5 · A3 · ITE</footer>
+</main>
+
+<!-- ============================================================
+     VIEW 2 — SOLVER  (markup/IDs kept exactly as script.js expects)
+     ============================================================ -->
+<main class="view" data-view="solver" hidden>
+  <div class="wrap" style="padding-top:28px;">
+
+    <button class="btn btn-sm btn-ghost" data-goto-cover style="margin-bottom:18px;">← ត្រឡប់ទៅទំព័រដើម</button>
+
+    <div class="page">
+      <h2>ជ្រើសរើសដំណេាះស្រាយ</h2>
+      <div class="presets">
+        <button class="chip" data-preset="1">ផ្នែកទី១ — 3×3 (ចម្លើយតែមួយ)</button>
+        <button class="chip" data-preset="2">ផ្នែកទី២ — 3×5 (ចម្លើយច្រើន)</button>
+        <button class="chip" data-preset="3">ផ្នែកទី៣ — 4×3 (Least Square)</button>
+        <button class="chip" data-preset="clear">សម្អាតទាំងអស់</button>
+      </div>
+
+      <div class="dims">
+        <div><label>ចំនួនសមីការ (m)</label><input type="number" id="rows" min="1" max="8" value="3"></div>
+        <div><label>ចំនួនអថេរ (n)</label><input type="number" id="cols" min="1" max="8" value="3"></div>
+      </div>
+
+      <div class="matrix-row" id="matrixArea"></div>
+
+      <button class="solve-btn" id="solveBtn">គណនាចម្លើយ</button>
+    </div>
+
+    <div class="page" id="resultCard" style="display:none;">
+      <h2>លទ្ធផល</h2>
+      <div id="resultBody"></div>
+    </div>
+
+    <footer>ការអនុវត្តនៃសមីការលីនេអ៊ែរ និងវិធីសាស្ត្រ Least Square · © 2026 Group 5 · A3 · ITE</footer>
+  </div>
+</main>
+
+<!-- ============================================================
+     ABOUT MODAL
+     ============================================================ -->
+<div class="modal-backdrop" id="aboutModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button class="btn btn-ghost btn-sm modal-close" id="aboutClose" aria-label="បិទ">✕</button>
+    <span class="eyebrow-sm">About this project</span>
+    <h3 id="aboutTitle">គោលបំណងគម្រោង</h3>
+    <p>
+      គម្រោងនេះជាកម្មវិធីគេហទំព័រសម្រាប់ដោះស្រាយប្រព័ន្ធសមីការលីនេអ៊ែរ (Ax = b) ដោយស្វ័យប្រវត្តិ
+      តាមរយៈវិធីសាស្ត្រ Gauss–Jordan Elimination (RREF)។ កម្មវិធីនឹងកំណត់ដោយខ្លួនឯងថាប្រព័ន្ធនោះ៖
+    </p>
+    <ul>
+      <li>មានចម្លើយតែមួយ (Unique Solution)</li>
+      <li>មានចម្លើយច្រើនមិនកំណត់ (Infinite Solutions) ព្រមទាំងបង្ហាញអថេរសេរី</li>
+      <li>គ្មានចម្លើយពិត — ហើយបង្ហាញចម្លើយប៉ាន់ស្មានល្អបំផុតតាម Least Square (Normal Equation)</li>
+    </ul>
+    <p>
+      រាល់ជំហានគណនាត្រូវបានកត់ត្រា និងបង្ហាញជាលំដាប់ ដើម្បីឲ្យអ្នកប្រើអាចតាមដាន និងយល់ពីដំណើរការ
+      row-reduction ពេញលេញ មិនមែនគ្រាន់តែបង្ហាញចម្លើយចុងក្រោយប៉ុណ្ណោះទេ។
+    </p>
+    <div class="about-tags">
+      <span class="about-tag">Gauss–Jordan</span>
+      <span class="about-tag">RREF</span>
+      <span class="about-tag">Least Squares</span>
+      <span class="about-tag">Linear Algebra</span>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
